@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114023-E16F-oeis-a376527-q-catalan-square-sum-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T(n,j)$ be the entry in row $n$, column $j$ of the Carlitz–Riordan $q$-Catalan triangle (OEIS A227543), with both indices starting at $0$. Thus $T(n,j)=[x^nq^j]F(x,q)$, where $F(x,q)$ is the formal series in $x$ with polynomial coefficients in $q$ determined by\n$$F(x,q)=1+xF(x,q)F(qx,q).$$\nDefine\n$$a(n)=\\sum_{j=0}^{\\binom{n}{2}}T(n,j)^2,$$\nthe sequence OEIS A376527. Hanna conjectured that for every $n\\in\\mathbb Z_{\\ge 0}$,\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb Z_{\\ge 0},\\ n=2^k-1.$$",
+          "title": "Hanna’s q-Catalan row square-sum parity conjecture (OEIS A376527)",
+          "value": "The conjecture determines which rows of the Carlitz–Riordan triangle have an odd sum of squared entries. These are exactly the indices one less than a power of two."
+        },
+        "zh": {
+          "statement": "设 $T(n,j)$ 是 Carlitz–Riordan $q$-卡特兰三角形（OEIS A227543）第 $n$ 行第 $j$ 列的元素，行列下标均从 $0$ 开始。即 $T(n,j)=[x^nq^j]F(x,q)$，其中 $F(x,q)$ 是关于 $x$ 的、以 $q$ 的多项式为系数的形式幂级数，满足\n$$F(x,q)=1+xF(x,q)F(qx,q).$$\nOEIS A376527 定义为\n$$a(n)=\\sum_{j=0}^{\\binom{n}{2}}T(n,j)^2.$$\nHanna 猜想，对每个 $n\\in\\mathbb Z_{\\ge 0}$，\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb Z_{\\ge 0},\\ n=2^k-1.$$",
+          "title": "Hanna 关于 q-卡特兰三角形行平方和的奇偶性猜想（OEIS A376527）",
+          "value": "该猜想确定 Carlitz–Riordan 三角形中哪些行的元素平方和为奇数。这些下标恰好是 2 的幂减 1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A376527, COMMENTS, third paragraph. “Conjecture: a(n) is odd iff n = 2^k - 1 for some k >= 0.” The entry heading defines $a(n)$ and the preceding paragraph specifies the generating function of A227543.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the equivalence in OEIS A376527. The cited TrureTuring theorem hanna_conjecture proves both directions for all natural row indices with the same coefficient triangle and square-sum range.",
+        "revision": "9bcb67447d570d56f5648acad21448694dd68585",
+        "sha256": "1080bc61423c7fc3e612a60121db27691e29af1b13f9ccb21ae86767cf5cb2a3"
+      },
+      "state": "preparing",
+      "target_digest": "3ff99adde68324d67abe82cfaef6a4e8aa4d240827ef9274b9abf10c686c2662"
+    }
+  }
 }
