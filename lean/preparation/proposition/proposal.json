@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "where $F(x,q)$ is the formal series in $x$ with polynomial coefficients in $q$ determined by\n$$F(x,q)=1+xF(x,q)F(qx,q).$$",
+      "id": "row-generating-function",
+      "lean_fragment": "noncomputable def oeisA376527Row : ℕ → Polynomial ℤ\n  | 0 => 1\n  | n + 1 => ∑ i : Fin (n + 1),\n      Polynomial.monomial i 1 * oeisA376527Row i * oeisA376527Row (n - i)\ntermination_by n => n\ndecreasing_by all_goals omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $R_n(q)=[x^n]F(x,q)$, the Lean definition uses the coefficient recursion $R_0(q)=1$ and $R_{n+1}(q)=\\sum_{i=0}^{n}q^i R_i(q)R_{n-i}(q)$ over $\\mathbb Z[q]$.",
+      "id": "row-recursion",
+      "lean_fragment": "noncomputable def oeisA376527Row : ℕ → Polynomial ℤ\n  | 0 => 1\n  | n + 1 => ∑ i : Fin (n + 1),\n      Polynomial.monomial i 1 * oeisA376527Row i * oeisA376527Row (n - i)\ntermination_by n => n\ndecreasing_by all_goals omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T(n,j)$ be the entry in row $n$, column $j$ of the Carlitz–Riordan $q$-Catalan triangle (OEIS A227543), with both indices starting at $0$. Thus $T(n,j)=[x^nq^j]F(x,q)$",
+      "id": "triangle-coefficients",
+      "lean_fragment": "noncomputable def oeisA376527Coeff (n k : ℕ) : ℤ := (oeisA376527Row n).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$a(n)=\\sum_{j=0}^{\\binom{n}{2}}T(n,j)^2,$$\nthe sequence OEIS A376527. Hanna conjectured that for every $n\\in\\mathbb Z_{\\ge 0}$,",
+      "id": "finite-row-square-sum",
+      "lean_fragment": "noncomputable def oeisA376527SquareSum (n : ℕ) : ℤ :=\n  ∑ k ∈ range (n * (n - 1) / 2 + 1), oeisA376527Coeff n k ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every $n\\in\\mathbb Z_{\\ge 0}$,\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb Z_{\\ge 0},\\ n=2^k-1.$$",
+      "id": "universal-oddness-iff",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd (oeisA376527SquareSum n) ↔ ∃ k : ℕ, n = 2 ^ k - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9bcb67447d570d56f5648acad21448694dd68585",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete parity equivalence for all natural rows, including zero, with the OEIS coefficient recursion and inclusive square-sum range.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A376527, whose entry is dated 11 October 2024. The COMMENTS paragraph itself is undated in the snapshot. TrureTuring is credited separately for the fixed formal proof.",
+      "motivation": "Hanna asks which rows of the Carlitz–Riordan q-Catalan triangle have an odd sum of squared coefficients. The comparison with the ordinary Catalan row sums is explicit in the source.",
+      "statement": "Let $T(n,j)$ be the entry in row $n$, column $j$ of the Carlitz–Riordan $q$-Catalan triangle (OEIS A227543), with both indices starting at $0$. Thus $T(n,j)=[x^nq^j]F(x,q)$, where $F(x,q)$ is the formal series in $x$ with polynomial coefficients in $q$ determined by\n$$F(x,q)=1+xF(x,q)F(qx,q).$$\nDefine\n$$a(n)=\\sum_{j=0}^{\\binom{n}{2}}T(n,j)^2,$$\nthe sequence OEIS A376527. Hanna conjectured that for every $n\\in\\mathbb Z_{\\ge 0}$,\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb Z_{\\ge 0},\\ n=2^k-1.$$",
+      "title": "Hanna’s q-Catalan row square-sum parity conjecture (OEIS A376527)"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留对每个非负行下标的奇偶充要条件，包括第零行，并固定与原文一致的系数递推及包含端点的平方和。",
+      "credit": "原猜想归 Paul D. Hanna，OEIS A376527 的 AUTHOR 栏日期为 2024 年 10 月 11 日，猜想段落未单列日期。固定版本的后续形式化证明单独归功于 TrureTuring。",
+      "motivation": "Hanna 问 Carlitz–Riordan q-卡特兰三角形中哪些行的系数平方和为奇数。原条目还注明，系数直接求和得到普通卡特兰数。",
+      "statement": "设 $T(n,j)$ 是 Carlitz–Riordan $q$-卡特兰三角形（OEIS A227543）第 $n$ 行第 $j$ 列的元素，行列下标均从 $0$ 开始。即 $T(n,j)=[x^nq^j]F(x,q)$，其中 $F(x,q)$ 是关于 $x$ 的、以 $q$ 的多项式为系数的形式幂级数，满足\n$$F(x,q)=1+xF(x,q)F(qx,q).$$\nOEIS A376527 定义为\n$$a(n)=\\sum_{j=0}^{\\binom{n}{2}}T(n,j)^2.$$\nHanna 猜想，对每个 $n\\in\\mathbb Z_{\\ge 0}$，\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb Z_{\\ge 0},\\ n=2^k-1.$$",
+      "title": "Hanna 关于 q-卡特兰三角形行平方和的奇偶性猜想（OEIS A376527）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114023-E16F-oeis-a376527-q-catalan-square-sum-parity",
+  "review_scope": {
+    "boundary_cases": "At row zero the triangular bound is zero and the sole entry is one. The exponent zero yields 2^0 − 1 = 0.",
+    "correspondence": {
+      "conclusion": "wishpool_target_prop gives both directions of the oddness criterion for the same square-sum sequence at every natural index.",
+      "correspondence": "The series identity yields the row recurrence by extracting coefficients of x. Polynomial.coeff selects the column, Finset.range includes the triangular endpoint, and the Lean Odd iff uses the source’s domains.",
+      "definitions": "The heading gives the finite row square sum and COMMENTS paragraph two gives the A227543 formal equation. The frozen manuscript specifies the same row polynomials and coefficient extraction.",
+      "hypotheses": "The row and power exponent are natural numbers. The column and convolution indices are constrained by their finite ranges. The formal equation fixes the rows without analytical conditions.",
+      "reviewer": "site-review-3ErPpVIBliphSiUk5By8HTq6p4oGK3JvhNo-TV28J5Q",
+      "scope": "The two directions are one conjecture in the source. The definition, ordinary row-sum identity, and separately attributed asymptotic are contextual statements.",
+      "source_statement": "OEIS A376527 COMMENTS paragraph three asks whether a(n) is odd iff n = 2^k − 1 for some k ≥ 0, with n ≥ 0 specified in the heading."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib. The later fixed TrureTuring theorem matches this target and is used solely in the cited Solution.lean.",
+    "domains": "Rows, columns, and the power exponent use natural numbers. The row polynomial coefficients and the square sum use integers, with x a formal series variable.",
+    "nonvacuity": "The row recurrence defines each row from the prior ones, and each summation range contains column zero. The source lists a(0) = 1 and a(2) = 2.",
+    "preparer": "site-publication-9bcb67447d570d56f5648acad21448694dd68585",
+    "reviewer": "site-review-3ErPpVIBliphSiUk5By8HTq6p4oGK3JvhNo-TV28J5Q",
+    "source_sha256": "1080bc61423c7fc3e612a60121db27691e29af1b13f9ccb21ae86767cf5cb2a3",
+    "target_digest": "3ff99adde68324d67abe82cfaef6a4e8aa4d240827ef9274b9abf10c686c2662"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A376527, COMMENTS, third paragraph. “Conjecture: a(n) is odd iff n = 2^k - 1 for some k >= 0.” The entry heading defines $a(n)$ and the preceding paragraph specifies the generating function of A227543.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the equivalence in OEIS A376527. The cited TrureTuring theorem hanna_conjecture proves both directions for all natural row indices with the same coefficient triangle and square-sum range.",
+    "revision": "9bcb67447d570d56f5648acad21448694dd68585",
+    "sha256": "1080bc61423c7fc3e612a60121db27691e29af1b13f9ccb21ae86767cf5cb2a3"
+  },
+  "source_digest": "1080bc61423c7fc3e612a60121db27691e29af1b13f9ccb21ae86767cf5cb2a3",
+  "sources": {
+    "README.md": {
+      "sha256": "1080bc61423c7fc3e612a60121db27691e29af1b13f9ccb21ae86767cf5cb2a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\nopen scoped BigOperators\n\n/-- The row polynomials from the bivariate generating function of OEIS A227543. -/\nnoncomputable def oeisA376527Row : ℕ → Polynomial ℤ\n  | 0 => 1\n  | n + 1 => ∑ i : Fin (n + 1),\n      Polynomial.monomial i 1 * oeisA376527Row i * oeisA376527Row (n - i)\ntermination_by n => n\ndecreasing_by all_goals omega\n\n/-- The coefficient in column k of row n. -/\nnoncomputable def oeisA376527Coeff (n k : ℕ) : ℤ := (oeisA376527Row n).coeff k\n\n/-- The sum of squared entries across the finite row. -/\nnoncomputable def oeisA376527SquareSum (n : ℕ) : ℤ :=\n  ∑ k ∈ range (n * (n - 1) / 2 + 1), oeisA376527Coeff n k ^ 2\n\n/-- Hanna's parity conjecture from OEIS A376527. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Odd (oeisA376527SquareSum n) ↔ ∃ k : ℕ, n = 2 ^ k - 1\n",
+    "state": "preparing",
+    "target_digest": "3ff99adde68324d67abe82cfaef6a4e8aa4d240827ef9274b9abf10c686c2662"
+  },
+  "target_id": "proposition"
+}
