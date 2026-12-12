@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The explicit factor x forces the constant coefficient to be one, which is exactly the first branch of oeisA376527Row.",
+      "clause": "row-generating-function",
+      "conclusion": "Its constant coefficient is one, and extracting x^(n+1) gives the recurrence appearing in the frozen definition of oeisA376527Row.",
+      "definitions": "F is a formal x-series with coefficients in the commutative ring of integer polynomials in q. Substituting qx multiplies its i-th x-coefficient by q^i.",
+      "dependencies": "The coefficient interpretation comes from the generating function in OEIS COMMENTS paragraph two and the coefficient extraction in PROG. The Lean row definition uses Mathlib polynomials and finite sums.",
+      "hypotheses": "The equation is a definition of the row family. It calls for formal coefficient arithmetic and imposes no convergence or size assumption on the indices.",
+      "nonvacuity": "Each successive x-coefficient is determined by earlier rows, so the formal equation determines an actual series uniquely.",
+      "quantifiers": "The series equation fixes the coefficient of every natural power of x, so the row family is defined on all n in Nat.",
+      "scope_and_credit": "COMMENTS paragraph two gives the defining equation of A227543 for Hanna’s A376527 entry. The equation specifies the triangle used by the parity conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate zero case gives R_0 = 1. The n = 0 successor sum contains only i = 0, giving R_1 = 1.",
+      "clause": "row-recursion",
+      "conclusion": "The Lean successor branch sums q^i R_i R_(n-i) with the same two endpoints as the frozen assumptions.",
+      "definitions": "R_n is the coefficient of x^n in F. Polynomial.monomial i 1 represents q^i, and products are taken in Polynomial ℤ.",
+      "dependencies": "The recursion is coefficient extraction from F = 1 + x F(x,q) F(qx,q) over a commutative ring. Reindexing the product places q^i next to R_i.",
+      "hypotheses": "The summation index automatically satisfies i ≤ n, so n - i is the intended nonnegative companion index and both recursive inputs are smaller than n + 1.",
+      "nonvacuity": "Every successor range contains i = 0, and the explicit base row starts the recursion without extra data.",
+      "quantifiers": "For each natural n, Fin (n + 1) runs through precisely those integers i with 0 ≤ i ≤ n.",
+      "scope_and_credit": "This is the frozen manuscript’s equivalent coefficient definition of A227543 from OEIS A376527 COMMENTS paragraph two. It is part of the datum for Hanna’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zeroth row the column zero coefficient is one, matching the OEIS example a(0) = 1².",
+      "clause": "triangle-coefficients",
+      "conclusion": "oeisA376527Coeff n k supplies the same triangle entry as T(n,j) when the column index k is written j.",
+      "definitions": "The iterated extraction [x^n q^j] F is the coefficient of q^j in R_n. Lean names its column argument k and uses Polynomial.coeff.",
+      "dependencies": "This correspondence uses the row definition and polynomial coefficient extraction, as in the OEIS nested polcoef example at HTML line 311.",
+      "hypotheses": "The coefficient is an integer determined by the polynomial. No extra restriction on the row is imposed, and the sum separately bounds the column index.",
+      "nonvacuity": "The zero row already has a nonzero coefficient and every natural row has its polynomial specified by the recursion.",
+      "quantifiers": "Rows and columns use natural indices. The conjecture uses the coefficients in each row from column zero through its triangular upper limit.",
+      "scope_and_credit": "A227543 is the coefficient triangle named in Hanna’s A376527 heading and COMMENTS. The target uses that triangle for its finite row square sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 and n = 1 the bound is zero, hence range 1 selects the sole column zero in each row.",
+      "clause": "finite-row-square-sum",
+      "conclusion": "oeisA376527SquareSum n is the sum of the individual coefficient squares from the A376527 heading.",
+      "definitions": "The frozen assumptions give binom(n,2) = n(n-1)/2. The Lean range uses one more than that limit and squares each integer coefficient.",
+      "dependencies": "The sum uses Finset.range, the row coefficient definition and integer squaring. The OEIS heading and PROG give the same inclusive interval.",
+      "hypotheses": "The bound n(n-1) is even for positive n, so natural division by two gives the integer triangular bound. At n = 0 the bound is zero in both readings.",
+      "nonvacuity": "The finite range always contains column zero and the original zeroth row evaluates to a(0) = 1.",
+      "quantifiers": "Each natural row n sums over the natural column indices in 0 ≤ j ≤ binom(n,2), with both endpoints included.",
+      "scope_and_credit": "Hanna’s A376527 heading defines a sequence of row square sums. The ordinary Catalan row-sum identity in COMMENTS paragraph one refers to unsquared entries and supplies context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row n = 0 yields a(0) = 1 and has k = 0 as a witness. Both zero cases are within the quantified domains.",
+      "clause": "universal-oddness-iff",
+      "conclusion": "The Lean biconditional asserts oddness implies an exponent witness and that an exponent witness implies oddness, exactly as the source iff does.",
+      "definitions": "Odd is applied to the integer row square sum. The natural expression 2^k - 1 agrees with ordinary subtraction since 2^k is at least one.",
+      "dependencies": "The target uses the fixed square-sum definition, integer Odd, natural powers and subtraction. The TrureTuring theorem is a subsequent proof reference and is separate from the target imports.",
+      "hypotheses": "The fixed sequence definitions apply and every natural row is quantified. The original statement and Lean require no positive-index cutoff.",
+      "nonvacuity": "The proposition evaluates every row, with both odd a(0) = 1 and even a(2) = 2 appearing in the frozen OEIS HTML examples.",
+      "quantifiers": "The heading gives n ≥ 0 and the conjecture gives some k ≥ 0. Lean quantifies forall n : Nat and exists k : Nat within that row.",
+      "scope_and_credit": "Hanna is credited for the single biconditional in A376527 COMMENTS paragraph three. TrureTuring’s fixed hanna_conjecture is credited for the later Lean proof of both directions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2662089e50d592dfb7c9ccc2deb1a4f0a83b1a61302dcc2ffc022d97008b61ef",
+  "repository": "lean4human/L4H-20261210-114023-E16F-oeis-a376527-q-catalan-square-sum-parity",
+  "reviewer_operation": "site-review-3ErPpVIBliphSiUk5By8HTq6p4oGK3JvhNo-TV28J5Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A376527 heading gives the inclusive square sum for n ≥ 0, COMMENTS paragraph two specifies the A227543 generating function, and paragraph three states the entire oddness biconditional with k ≥ 0. The frozen manuscript and target preserve the coefficient extraction, recursion, finite endpoints and both directions for every row. The full entry presents a single conjecture. The ordinary row-sum identity and the separately attributed asymptotic are stated as mathematical context.",
+  "source_digest": "1080bc61423c7fc3e612a60121db27691e29af1b13f9ccb21ae86767cf5cb2a3",
+  "target_id": "proposition"
+}

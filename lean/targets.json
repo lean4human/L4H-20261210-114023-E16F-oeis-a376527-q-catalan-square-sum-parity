@@ -24,6 +24,30 @@
           "value": "该猜想确定 Carlitz–Riordan 三角形中哪些行的元素平方和为奇数。这些下标恰好是 2 的幂减 1。"
         }
       },
+      "review": {
+        "boundary_cases": "At row zero the triangular bound is zero and the sole entry is one. The exponent zero yields 2^0 − 1 = 0.",
+        "correspondence": {
+          "conclusion": "wishpool_target_prop gives both directions of the oddness criterion for the same square-sum sequence at every natural index.",
+          "correspondence": "The series identity yields the row recurrence by extracting coefficients of x. Polynomial.coeff selects the column, Finset.range includes the triangular endpoint, and the Lean Odd iff uses the source’s domains.",
+          "definitions": "The heading gives the finite row square sum and COMMENTS paragraph two gives the A227543 formal equation. The frozen manuscript specifies the same row polynomials and coefficient extraction.",
+          "hypotheses": "The row and power exponent are natural numbers. The column and convolution indices are constrained by their finite ranges. The formal equation fixes the rows without analytical conditions.",
+          "reviewer": "site-review-3ErPpVIBliphSiUk5By8HTq6p4oGK3JvhNo-TV28J5Q",
+          "scope": "The two directions are one conjecture in the source. The definition, ordinary row-sum identity, and separately attributed asymptotic are contextual statements.",
+          "source_statement": "OEIS A376527 COMMENTS paragraph three asks whether a(n) is odd iff n = 2^k − 1 for some k ≥ 0, with n ≥ 0 specified in the heading."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib. The later fixed TrureTuring theorem matches this target and is used solely in the cited Solution.lean.",
+        "domains": "Rows, columns, and the power exponent use natural numbers. The row polynomial coefficients and the square sum use integers, with x a formal series variable.",
+        "evidence": {
+          "audit_sha256": "6c6ba6e26bbb40b624a711fea09cf0b7f107bbadba3215cb3203620d0ab49e9d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2662089e50d592dfb7c9ccc2deb1a4f0a83b1a61302dcc2ffc022d97008b61ef"
+        },
+        "nonvacuity": "The row recurrence defines each row from the prior ones, and each summation range contains column zero. The source lists a(0) = 1 and a(2) = 2.",
+        "preparer": "site-publication-9bcb67447d570d56f5648acad21448694dd68585",
+        "reviewer": "site-review-3ErPpVIBliphSiUk5By8HTq6p4oGK3JvhNo-TV28J5Q",
+        "source_sha256": "1080bc61423c7fc3e612a60121db27691e29af1b13f9ccb21ae86767cf5cb2a3",
+        "target_digest": "3ff99adde68324d67abe82cfaef6a4e8aa4d240827ef9274b9abf10c686c2662"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "9bcb67447d570d56f5648acad21448694dd68585",
         "sha256": "1080bc61423c7fc3e612a60121db27691e29af1b13f9ccb21ae86767cf5cb2a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ff99adde68324d67abe82cfaef6a4e8aa4d240827ef9274b9abf10c686c2662"
     }
   }
